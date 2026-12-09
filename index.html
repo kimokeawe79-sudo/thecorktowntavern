@@ -278,7 +278,7 @@ footer a{color:var(--cream)}
 
 <footer><div class="wrap">
 <div><div class="big">Corktown<br><span class="script" style="font-size:.8em">Tavern</span></div></div>
-<div class="small">1716 Michigan Ave · Detroit, MI 48216 · <a href="tel:+13139645103">(313) 964-5103</a><br><a href="https://www.instagram.com/corktowntavern1716/">Instagram</a> · <a href="https://www.facebook.com/corktowntavern/">Facebook</a> · Tickets sold only at thecorktowntavern.com</div>
+<div class="small">1716 Michigan Ave · Detroit, MI 48216 · <a href="tel:+13139645103">(313) 964-5103</a><br><a href="https://www.instagram.com/corktowntavern1716/">Instagram</a> · <a href="https://www.facebook.com/corktowntavern/">Facebook</a> · Tickets sold only at thecorktowntavern.com · <a href="https://corktown-tickets.kimokeawe79.workers.dev/admin">Staff</a></div>
 </div></footer>
 
 <nav class="mbar" aria-label="Quick actions"><a href="#shows">Shows</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Corktown%20Tavern%2C%201716%20Michigan%20Ave%2C%20Detroit%2C%20MI%2048216">Directions</a><a href="tel:+13139645103">Call</a></nav>
@@ -342,6 +342,7 @@ function render(){
     <div class="act">${e.sold_out?'<span class="tag hot">Sold out</span>':`<a class="btn sm" href="${esc(e.url)}">${e.from_cents===0?"RSVP":"Tickets"}</a>`}</div></li>`; }).join("");
 }
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ filter=b.dataset.f; document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); }));
+try{navigator.sendBeacon(TICKETS+"/api/hit",new Blob([JSON.stringify({p:location.pathname+location.hash.replace(/^#.*/,""),r:document.referrer})],{type:"text/plain"}))}catch(e){}
 fetch(TICKETS+"/api/events").then(r=>r.json()).then(d=>{ EVENTS=d.events||[]; render(); }).catch(()=>render());
 })();
 </script>
