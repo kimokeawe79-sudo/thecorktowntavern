@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corktown Tavern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighborhood dive bar with a stage upstairs, warm and unfussy
+   IDEA the painted wall sign and gig poster on a two-storey Michigan Ave brick building
+   PICTURE dusk scene: brick tavern, lit upstairs stage window, the train station looming behind
+   COLOUR brick red ground, bottle green (Corktown's Irish roots), sign gold accent
+   TYPE Alfa Slab One (sign painter slab) + Work Sans
+   LAYOUT full-bleed scene with name in its sky; hours strip; menu, shows, visit bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f2,#140d0c);
+--ink:light-dark(#1d1412,#f4ece6);
+--soft:light-dark(#5b4a45,#c9b9b2);
+--brick:light-dark(#9b2c22,#7c2119);
+--brickd:light-dark(#6f1d16,#561510);
+--green:light-dark(#0f4a35,#0c3a2a);
+--gold:#f2b632;
+--card:light-dark(#fff,#1f1513);
+--line:light-dark(#e6d9d1,#3a2a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tbc{display:inline-block;font:500 12.5px/1 "Work Sans",sans-serif;background:var(--gold);color:#2a1a05;padding:4px 7px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+nav{position:sticky;top:0;z-index:10;background:var(--brickd);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:58px}
+nav b{font:400 19px "Alfa Slab One",serif;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;font-weight:500;padding:10px 0;white-space:nowrap}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.call{background:var(--gold);color:#2a1a05;padding:8px 14px!important;border-radius:6px}
+.hero{position:relative;background:#1c1530;color:#fff;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(440px,62vw,640px)}
+.hero .copy{position:absolute;left:max(5vw,16px);top:clamp(26px,5vw,64px);max-width:min(560px,80vw)}
+.hero h1{font-size:clamp(46px,7.4vw,92px);color:#fff;text-shadow:0 3px 0 #0007}
+.hero p{font-size:clamp(16px,1.7vw,19px);margin:14px 0 22px;max-width:30em;color:#f1e7ff}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--gold);color:#2a1a05;border:2px solid var(--gold)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff8}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){.hero .copy{position:static;max-width:none;padding:28px 16px 6px;background:#1c1530}.hero svg{height:300px}}
+.hours{background:var(--green);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:28px 48px;align-items:start}
+.hours h2{color:#fff}
+.hours p{color:#d6ece2;margin:12px 0 0}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.days li{background:#ffffff14;border-radius:8px;padding:12px 14px}
+.days b{display:block;font-weight:700}
+.days span{white-space:nowrap;font-size:15px;color:#e6f3ec}
+.days li.today{background:var(--gold);color:#2a1a05}
+.days li.today span{color:#2a1a05}
+.days li.off span{opacity:.75}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.about p{font-size:17.5px;max-width:36em;color:var(--soft)}
+.about p:first-of-type{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.fact b{display:block;font:400 22px "Alfa Slab One",serif;color:var(--brick)}
+:root[data-theme=dark] .fact b{color:#ff8a78}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fact b{color:#ff8a78}}
+.fact span{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.menu{background:var(--brick);color:#fff}
+.menu h2{color:#fff}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.mhead p{margin:0;color:#ffd9d2}
+.mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.board{background:var(--brickd);border-radius:12px;padding:22px 22px 10px}
+.board h3{color:var(--gold);margin-bottom:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 0;border-top:1px dashed #ffffff33}
+.item b{font-weight:700}
+.item em{font-style:normal;font-weight:700;color:var(--gold);white-space:nowrap}
+.item small{grid-column:1/-1;color:#f3cfc8;font-size:14.5px}
+@media(max-width:860px){.mcols{grid-template-columns:minmax(0,1fr)}}
+.shows .wrap{max-width:820px}
+.shows p{color:var(--soft);max-width:32em}
+.gigs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.gigs li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.gigs .d{font:400 20px/1.1 "Alfa Slab One",serif;color:var(--brick)}
+:root[data-theme=dark] .gigs .d{color:#ff8a78}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gigs .d{color:#ff8a78}}
+.gigs .d small{display:block;font:500 13px "Work Sans",sans-serif;color:var(--soft)}
+.gigs b{display:block;font-size:17px}
+.gigs span{color:var(--soft);font-size:15px}
+.gigs .t{white-space:nowrap;font-weight:700}
+@media(max-width:760px){.shows .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.gigs li{grid-template-columns:4.6em minmax(0,1fr)}.gigs .t{grid-column:2}}
+.visit{background:var(--green);color:#fff}
+.visit h2{color:#fff}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.vlist{margin:20px 0 0;display:grid;gap:16px}
+.vlist dt{font-weight:700;color:#bfe0d1;font-size:14px}
+.vlist dd{margin:2px 0 0;font-size:18px}
+.mapcard{background:#0a2f22;border-radius:12px;overflow:hidden;position:relative;min-height:300px}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--brickd);color:#f3d9d4;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+footer a{color:#fff}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.menu .note,.visit .note{color:#f3cfc8}
+.visit .note{color:#bfe0d1}
+@media(prefers-reduced-motion:no-preference){.flick{animation:fl 6s infinite}}
+@keyframes fl{0%,92%,100%{opacity:1}94%{opacity:.55}96%{opacity:1}97%{opacity:.7}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+<b>Corktown Tavern</b>
+<a href="#hours">Hours</a><a href="#shows">Shows</a><a href="#visit">Visit</a>
+<a class="call" href="tel:+13139645103">(313) 964-5103</a>
+</div></nav>
+
+<header class="hero">
+<div class="copy">
+<h1>Corktown Tavern</h1>
+<p>A Michigan Avenue dive bar with cheap drinks, bar bites downstairs and live bands upstairs, between Michigan Central Station and downtown Detroit.</p>
+<div class="btns"><a class="btn" href="#shows">See who's playing</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=Corktown%20Tavern%2C%201716%20Michigan%20Ave%2C%20Detroit%2C%20MI%2048216">Get directions</a></div>
+</div>
+<svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a two-storey brick tavern at dusk with a lit upstairs stage window, the train station tower behind it">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1530"/><stop offset=".6" stop-color="#4a2a4f"/><stop offset="1" stop-color="#c9604a"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f08a3a"/></linearGradient>
+<pattern id="bricks" width="36" height="16" patternUnits="userSpaceOnUse"><rect width="36" height="16" fill="#8e2a20"/><path d="M0 15.5h36M18 0v8M0 8h36M0 8v8M36 8v8" stroke="#6d1d16" stroke-width="1.4"/></pattern>
+<g id="win"><rect width="58" height="34" fill="#2b1a2a"/><rect x="0" y="34" width="58" height="6" fill="#d9cbb8"/></g>
+</defs>
+<rect width="1440" height="640" fill="url(#sky)"/>
+<g fill="#fff" opacity=".7"><circle cx="1180" cy="70" r="1.6"/><circle cx="1320" cy="130" r="1.2"/><circle cx="980" cy="40" r="1.4"/><circle cx="1400" cy="60" r="1"/><circle cx="1080" cy="160" r="1"/></g>
+<!-- station far behind -->
+<g fill="#3a2445" opacity=".95">
+<rect x="960" y="120" width="300" height="420"/>
+<rect x="880" y="380" width="460" height="160"/>
+<rect x="1010" y="98" width="200" height="24"/>
+</g>
+<g fill="#4d3058" id="stwin"></g>
+<!-- neighbours -->
+<rect x="0" y="380" width="260" height="260" fill="#2b1d33"/>
+<rect x="1220" y="330" width="220" height="310" fill="#2b1d33"/>
+<g fill="#ffcf7a" opacity=".55"><rect x="40" y="420" width="40" height="30"/><rect x="150" y="470" width="40" height="30"/><rect x="1270" y="380" width="40" height="30"/><rect x="1360" y="440" width="40" height="30"/></g>
+<!-- tavern -->
+<g>
+<rect x="300" y="230" width="880" height="380" fill="url(#bricks)"/>
+<rect x="300" y="230" width="880" height="380" fill="#000" opacity=".12"/>
+<rect x="1130" y="230" width="50" height="380" fill="#000" opacity=".22"/>
+<rect x="290" y="214" width="900" height="22" fill="#5a1913"/>
+<rect x="290" y="210" width="900" height="6" fill="#c45b47"/>
+<!-- upstairs stage window -->
+<rect x="360" y="270" width="360" height="130" fill="url(#glow)" class="flick"/>
+<g fill="#2b1323">
+<rect x="360" y="380" width="360" height="20"/>
+<circle cx="440" cy="330" r="13"/><rect x="430" y="342" width="20" height="40" rx="6"/><rect x="448" y="352" width="34" height="8" rx="3" transform="rotate(-18 448 352)"/>
+<circle cx="540" cy="324" r="14"/><rect x="530" y="337" width="22" height="45" rx="6"/><rect x="560" y="300" width="3" height="82"/><circle cx="561" cy="300" r="5"/>
+<circle cx="640" cy="332" r="12"/><rect x="630" y="343" width="20" height="40" rx="6"/><ellipse cx="660" cy="372" rx="26" ry="10"/>
+</g>
+<g fill="#ffe9b8" opacity=".9"><polygon points="400,270 420,270 470,380 350,380"/></g>
+<rect x="360" y="270" width="360" height="130" fill="none" stroke="#3b1410" stroke-width="10"/>
+<path d="M360 335h360M540 270v130" stroke="#3b1410" stroke-width="5"/>
+<g fill="#ffcf7a" opacity=".85"><use href="#win" x="790" y="290"/><use href="#win" x="880" y="290"/><use href="#win" x="970" y="290"/><use href="#win" x="1060" y="290"/></g>
+<!-- sign band -->
+<rect x="330" y="420" width="820" height="62" fill="#0f4a35"/>
+<rect x="336" y="426" width="808" height="50" fill="none" stroke="#f2b632" stroke-width="3"/>
+<text x="740" y="463" text-anchor="middle" font-family="Alfa Slab One, Rockwell, serif" font-size="34" fill="#f2b632" letter-spacing="2">CORKTOWN TAVERN</text>
+<!-- ground floor -->
+<rect x="360" y="500" width="180" height="110" fill="#ffcf7a"/>
+<rect x="360" y="500" width="180" height="110" fill="none" stroke="#3b1410" stroke-width="8"/>
+<rect x="590" y="498" width="90" height="112" fill="#3b1410"/><rect x="600" y="508" width="70" height="102" fill="#5a1d17"/><circle cx="660" cy="560" r="4" fill="#f2b632"/>
+<rect x="740" y="500" width="360" height="110" fill="#ffcf7a"/>
+<rect x="740" y="500" width="360" height="110" fill="none" stroke="#3b1410" stroke-width="8"/>
+<path d="M920 500v110" stroke="#3b1410" stroke-width="6"/>
+<g fill="#7a3b1e" opacity=".75"><circle cx="800" cy="580" r="12"/><rect x="790" y="590" width="22" height="20"/><circle cx="980" cy="576" r="12"/><rect x="970" y="586" width="22" height="24"/><circle cx="1040" cy="582" r="11"/></g>
+<text x="450" y="560" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="700" font-size="22" fill="#9b2c22">LIVE MUSIC</text>
+<!-- projecting sign -->
+<rect x="1196" y="300" width="10" height="120" fill="#2b1323"/>
+<rect x="1206" y="310" width="64" height="100" rx="6" fill="#f2b632"/>
+<text x="1238" y="350" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="20" fill="#5a1913">BAR</text>
+<text x="1238" y="382" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="16" fill="#5a1913">1716</text>
+</g>
+<rect y="610" width="1440" height="30" fill="#17101b"/>
+<rect y="606" width="1440" height="6" fill="#3d2c3a"/>
+<g fill="#f2b632" opacity=".85"><rect x="40" y="622" width="70" height="4"/><rect x="220" y="622" width="70" height="4"/><rect x="400" y="622" width="70" height="4"/><rect x="580" y="622" width="70" height="4"/><rect x="760" y="622" width="70" height="4"/><rect x="940" y="622" width="70" height="4"/><rect x="1120" y="622" width="70" height="4"/><rect x="1300" y="622" width="70" height="4"/></g>
+</svg>
+</header>
+
+<section id="hours" class="band hours"><div class="wrap hgrid">
+<div><h2>Hours</h2><p>Kitchen hours may differ from bar hours. Upstairs opens for shows.</p></div>
+<ul class="days" id="days"></ul>
+</div></section>
+
+<section class="band"><div class="wrap about">
+<div>
+<h2>Your corner bar on Michigan Ave</h2>
+<p>Corktown Tavern is a neighborhood watering hole in Detroit's oldest neighborhood. Downstairs it's cheap drinks, a friendly bar and a small menu of bar bites. Upstairs, local bands and DJs take the stage.</p>
+<p>Come for a beer after work, stay for the show. The crowd is as mixed as the jukebox.</p>
+</div>
+<div class="facts">
+<div class="fact"><b>Upstairs</b><span>Stage for local bands and DJs</span></div>
+<div class="fact"><b>Downstairs</b><span>The bar, the regulars, the tots</span></div>
+<div class="fact"><b>$10–20</b><span>Typical spend per person</span></div>
+<div class="fact"><b>Free Wi-Fi</b><span>And a wheelchair accessible entrance</span></div>
+</div>
+</div></section>
+
+
+<section id="shows" class="band shows"><div class="wrap">
+<div>
+<h2>Upstairs</h2>
+<p>Live local music most weekends, plus DJ nights and private takeovers. Follow along on Instagram and Facebook for the latest lineup.</p>
+<div class="btns" style="margin-top:18px"><a class="btn" href="https://www.instagram.com/corktowntavern1716/">Instagram</a><a class="btn" style="background:transparent;color:inherit;border-color:var(--line)" href="https://www.facebook.com/corktowntavern/">Facebook</a></div>
+</div>
+</div></section>
+
+<section id="visit" class="band visit"><div class="wrap vgrid">
+<div>
+<h2>Find us</h2>
+<dl class="vlist">
+<div><dt>Address</dt><dd>1716 Michigan Ave<br>Detroit, MI 48216</dd></div>
+<div><dt>Phone</dt><dd><a href="tel:+13139645103">(313) 964-5103</a></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:corktownmgmt@gmail.com">corktownmgmt@gmail.com</a></dd></div>
+<div><dt>Private events and booking</dt><dd>Call or email about booking the upstairs room</dd></div>
+</dl>
+<div class="btns" style="margin-top:22px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Corktown%20Tavern%2C%201716%20Michigan%20Ave%2C%20Detroit%2C%20MI%2048216">Directions in Google Maps</a></div>
+</div>
+<div class="mapcard">
+<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Simple map: the tavern on Michigan Avenue, west of downtown and east of Michigan Central Station">
+<rect width="600" height="420" fill="#0a2f22"/>
+<g stroke="#1d5a44" stroke-width="10"><path d="M0 120h600M0 300h600M120 0v420M300 0v420M480 0v420"/></g>
+<path d="M0 230 L600 190" stroke="#f2b632" stroke-width="22"/>
+<text x="40" y="208" fill="#2a1a05" font-family="Work Sans, sans-serif" font-weight="700" font-size="15" transform="rotate(-3.8 40 208)">MICHIGAN AVE</text>
+<rect x="40" y="250" width="110" height="70" rx="6" fill="#3a2445"/>
+<text x="95" y="342" text-anchor="middle" fill="#cfe7db" font-family="Work Sans, sans-serif" font-size="15">Michigan Central</text>
+<text x="560" y="160" text-anchor="end" fill="#cfe7db" font-family="Work Sans, sans-serif" font-size="15">Downtown →</text>
+<circle cx="330" cy="208" r="26" fill="#9b2c22" stroke="#fff" stroke-width="4"/>
+<text x="330" y="214" text-anchor="middle" fill="#fff" font-family="Alfa Slab One, serif" font-size="16">CT</text>
+<text x="330" y="262" text-anchor="middle" fill="#fff" font-family="Work Sans, sans-serif" font-weight="700" font-size="16">1716 Michigan Ave</text>
+</svg>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<span>Corktown Tavern · 1716 Michigan Ave, Detroit, MI 48216 · (313) 964-5103</span>
+<span><a href="https://www.instagram.com/corktowntavern1716/">Instagram</a> &nbsp; <a href="https://www.facebook.com/corktowntavern/">Facebook</a></span>
+</div></footer>
+
+<script>
+{
+const hours=[["Sunday","1 PM – 10 PM"],["Monday","Closed"],["Tuesday","6 PM – 12 AM"],["Wednesday","6 PM – 12 AM"],["Thursday","6 PM – 2 AM"],["Friday","5 PM – 2 AM"],["Saturday","12 PM – 2 AM"]];
+const order=[2,3,4,5,6,0,1];
+const today=new Date().getDay();
+document.getElementById("days").innerHTML=order.map(i=>`<li class="${i===today?"today":""} ${hours[i][1]==="Closed"?"off":""}"><b>${hours[i][0]}${i===today?" · today":""}</b><span>${hours[i][1]}</span></li>`).join("");
+
+}
+</script>
+</body>
+</html>
