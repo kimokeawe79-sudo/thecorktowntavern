@@ -6,6 +6,18 @@
 <title>Corktown Tavern · Michigan Ave, Detroit · Live music upstairs</title>
 <meta name="description" content="Corktown Tavern: a corner bar at 1716 Michigan Ave, Detroit, with live bands and DJs upstairs. Hours, shows, tickets and directions.">
 <meta name="theme-color" content="#15120F">
+<link rel="canonical" href="https://thecorktowntavern.com/">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Corktown Tavern">
+<meta property="og:title" content="Corktown Tavern · Live music upstairs on Michigan Ave, Detroit">
+<meta property="og:description" content="Corner bar in Corktown with bands, DJs and a weekly open mic upstairs. Hours, shows and directions.">
+<meta property="og:url" content="https://thecorktowntavern.com/">
+<meta property="og:image" content="https://thecorktowntavern.com/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarOrPub", "@id": "https://thecorktowntavern.com/#bar", "name": "Corktown Tavern", "url": "https://thecorktowntavern.com/", "telephone": "+1-313-964-5103", "email": "corktownmgmt@gmail.com", "image": ["https://thecorktowntavern.com/img/bar-crowd-bw.jpg", "https://thecorktowntavern.com/img/crowd.jpg"], "logo": "https://thecorktowntavern.com/img/logo.png", "priceRange": "$", "address": {"@type": "PostalAddress", "streetAddress": "1716 Michigan Ave", "addressLocality": "Detroit", "addressRegion": "MI", "postalCode": "48216", "addressCountry": "US"}, "description": "Neighborhood bar in Detroit's Corktown with live bands, DJs and a weekly open mic upstairs.", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday"], "opens": "18:00", "closes": "00:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "18:00", "closes": "02:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "02:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "02:00"}], "sameAs": ["https://www.facebook.com/corktowntavern/", "https://www.instagram.com/corktowntavern1716/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet">
@@ -325,7 +337,16 @@ function render(){
 }
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ filter=b.dataset.f; document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); }));
 try{navigator.sendBeacon(TICKETS+"/api/hit",new Blob([JSON.stringify({p:location.pathname+location.hash.replace(/^#.*/,""),r:document.referrer})],{type:"text/plain"}))}catch(e){}
-fetch(TICKETS+"/api/events").then(r=>r.json()).then(d=>{ EVENTS=d.events||[]; render(); }).catch(()=>render());
+function eventLd(list){
+  const place={"@type":"Place",name:"Corktown Tavern",address:{"@type":"PostalAddress",streetAddress:"1716 Michigan Ave",addressLocality:"Detroit",addressRegion:"MI",postalCode:"48216",addressCountry:"US"}};
+  const data=list.map(e=>{ const o={"@context":"https://schema.org","@type":"MusicEvent",name:e.title,startDate:e.starts_at,eventStatus:"https://schema.org/EventScheduled",eventAttendanceMode:"https://schema.org/OfflineEventAttendanceMode",location:place,image:["https://thecorktowntavern.com/img/bar-crowd-bw.jpg"],description:[e.subtitle,e.price_note].filter(Boolean).join(" · ")||"Live music at Corktown Tavern",organizer:{"@type":"Organization",name:"Corktown Tavern",url:"https://thecorktowntavern.com/"},url:link(e)};
+    if(e.doors_at) o.doorTime=e.doors_at;
+    if(e.sales && e.from_cents!=null) o.offers={"@type":"Offer",url:e.url,price:(e.from_cents/100).toFixed(2),priceCurrency:"USD",availability:e.sold_out?"https://schema.org/SoldOut":"https://schema.org/InStock"};
+    else if(isFree(e)) { o.isAccessibleForFree=true; o.offers={"@type":"Offer",price:"0",priceCurrency:"USD",availability:"https://schema.org/InStock",url:link(e)}; }
+    return o; });
+  const sc=document.createElement("script"); sc.type="application/ld+json"; sc.textContent=JSON.stringify(data); document.head.appendChild(sc);
+}
+fetch(TICKETS+"/api/events").then(r=>r.json()).then(d=>{ EVENTS=d.events||[]; render(); try{eventLd(EVENTS)}catch(e){} }).catch(()=>render());
 })();
 </script>
 </body>
