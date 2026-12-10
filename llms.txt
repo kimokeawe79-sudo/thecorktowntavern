@@ -1,0 +1,23 @@
+# Corktown Tavern
+
+> Neighborhood bar with craft cocktails and live music on both floors, at 1716 Michigan Ave in Corktown, Detroit, Michigan, between Michigan Central Station and downtown.
+
+## Key facts
+- Name: Corktown Tavern
+- Address: 1716 Michigan Ave, Detroit, MI 48216, USA (Corktown neighborhood)
+- Coordinates: 42.33146, -83.06980
+- Phone: (313) 775-4896
+- Email: peter@thecorktowntavern.com
+- Website: https://thecorktowntavern.com/
+- Hours: Mon closed · Tue–Wed 6 PM–12 AM · Thu 6 PM–2 AM · Fri 5 PM–2 AM · Sat 12 PM–2 AM · Sun 1 PM–10 PM (kitchen hours can differ)
+- Drinks: craft cocktails, Michigan craft beer, domestic drafts, well drinks, shot-and-a-beer, cans and bottles; bar bites
+- Music: local bands, touring acts and DJs on both floors (upstairs and downstairs)
+- Tickets: sold only at thecorktowntavern.com as QR codes, scanned once at the door; max 100 people per show
+- Booking: bands, DJs and private events can be booked on either floor via peter@thecorktowntavern.com or (313) 775-4896
+- Accessibility: wheelchair accessible entrance
+- Social: https://www.instagram.com/corktowntavern1716/ · https://www.facebook.com/corktowntavern/
+
+## Links
+- [Home, hours, shows, menu, FAQ](https://thecorktowntavern.com/)
+- [Upcoming shows and tickets](https://corktown-tickets.kimokeawe79.workers.dev/)
+- [Upcoming shows as JSON](https://corktown-tickets.kimokeawe79.workers.dev/api/events)
