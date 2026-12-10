@@ -217,7 +217,7 @@ footer a{color:var(--cream)}
 </div></div>
 <div id="tonight"></div>
 <ul class="list" id="showlist"></ul>
-<p class="note">Tickets are sold only on this site. Each ticket is a QR code, scanned once at the door.</p>
+<p class="note">Online tickets, when a show has them, are sold only on this site as QR codes. Other shows: just come by.</p>
 </div></section>
 
 <section class="band hours" id="hours"><div class="wrap hgrid">
@@ -315,7 +315,10 @@ const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">"
 const money = c => "$"+(c/100).toFixed(2).replace(/\.00$/,"");
 let EVENTS = [], filter = "all";
 const dparts = iso => Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Detroit",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).formatToParts(new Date(iso)).map(x=>[x.type,x.value]));
-const price = e => e.from_cents===0 ? "Free" : e.from_cents!=null ? "From "+money(e.from_cents) : "";
+const price = e => !e.sales ? (e.price_note||"") : e.from_cents===0 ? "Free" : e.from_cents!=null ? "From "+money(e.from_cents) : "";
+const isFree = e => e.sales ? e.from_cents===0 : /free/i.test(e.price_note||"");
+const link = e => !e.sales && e.info_url ? e.info_url : e.url;
+const cta = (e, big) => !e.sales ? (big?"Details →":"Details") : e.from_cents===0 ? (big?"RSVP free →":"RSVP") : (big?"Get tickets →":"Tickets");
 function isWeekend(iso){ const t=new Date(iso), n=new Date(); const days=(t-n)/864e5; const wd=dparts(iso).weekday; return days<7 && ["Fri","Sat","Sun"].includes(wd); }
 function poster(e){
   const hue = [...e.title].reduce((a,c)=>a+c.charCodeAt(0),0);
@@ -326,20 +329,20 @@ function poster(e){
   <text x="30" y="360" font-family="Yellowtail,cursive" font-size="64" fill="#E5432D">Corktown</text></svg>`;
 }
 function render(){
-  const list = EVENTS.filter(e => filter==="all" || (filter==="free" && e.from_cents===0) || (filter==="weekend" && isWeekend(e.starts_at)));
+  const list = EVENTS.filter(e => filter==="all" || (filter==="free" && isFree(e)) || (filter==="weekend" && isWeekend(e.starts_at)));
   const tn = document.getElementById("tonight"), ul = document.getElementById("showlist");
   if (!EVENTS.length) { tn.innerHTML=""; ul.innerHTML = `<li class="empty" style="display:block">No shows on sale right now. Follow <a href="https://www.instagram.com/corktowntavern1716/">@corktowntavern1716</a> for the next lineup.</li>`; return; }
   const [first, ...rest] = list;
   if (!first) { tn.innerHTML=""; ul.innerHTML=`<li class="empty" style="display:block">Nothing here for that filter.</li>`; return; }
   const p = dparts(first.starts_at), isToday = new Date(first.starts_at).toDateString()===new Date().toDateString();
   tn.innerHTML = `<article class="tonight"><div class="poster">${poster(first)}</div><div class="info">
-    <div>${isToday?'<span class="tag hot">Tonight</span>':'<span class="tag ok">Next up</span>'}${first.sold_out?'<span class="tag hot">Sold out</span>':""}${first.from_cents===0?'<span class="tag ok">Free</span>':""}</div>
+    <div>${isToday?'<span class="tag hot">Tonight</span>':'<span class="tag ok">Next up</span>'}${first.sold_out?'<span class="tag hot">Sold out</span>':""}${isFree(first)?'<span class="tag ok">Free</span>':""}</div>
     <h3>${esc(first.title)}</h3>${first.subtitle?`<div style="color:#CFC4AE;font-size:18px">${esc(first.subtitle)}</div>`:""}
     <div class="mono" style="color:var(--lime);text-transform:uppercase;letter-spacing:.05em">${p.weekday} ${p.month} ${p.day} · ${first.doors_at?"Doors "+dparts(first.doors_at).hour+":"+dparts(first.doors_at).minute+" "+dparts(first.doors_at).dayPeriod+" · ":""}Show ${p.hour}:${p.minute} ${p.dayPeriod} · ${price(first)}</div>
-    <div class="btns">${first.sold_out?'<span class="btn ghost" aria-disabled="true">Sold out</span>':`<a class="btn" href="${esc(first.url)}">${first.from_cents===0?"RSVP free":"Get tickets"} →</a>`}</div></div></article>`;
+    <div class="btns">${first.sold_out?'<span class="btn ghost" aria-disabled="true">Sold out</span>':`<a class="btn" href="${esc(link(first))}" ${first.sales?"":'rel="noopener"'}>${cta(first,true)}</a>`}</div></div></article>`;
   ul.innerHTML = rest.map(e=>{ const q=dparts(e.starts_at); return `<li><div class="d">${q.weekday}<b>${q.month} ${q.day}</b></div>
     <div><h3>${esc(e.title)}</h3>${e.subtitle?`<div class="sub">${esc(e.subtitle)}</div>`:""}<div class="meta">${e.doors_at?"Doors "+dparts(e.doors_at).hour+":"+dparts(e.doors_at).minute+dparts(e.doors_at).dayPeriod.toLowerCase()+" · ":""}${q.hour}:${q.minute}${q.dayPeriod.toLowerCase()} · ${price(e)}</div></div>
-    <div class="act">${e.sold_out?'<span class="tag hot">Sold out</span>':`<a class="btn sm" href="${esc(e.url)}">${e.from_cents===0?"RSVP":"Tickets"}</a>`}</div></li>`; }).join("");
+    <div class="act">${e.sold_out?'<span class="tag hot">Sold out</span>':`<a class="btn sm" href="${esc(link(e))}">${cta(e,false)}</a>`}</div></li>`; }).join("");
 }
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ filter=b.dataset.f; document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); }));
 try{navigator.sendBeacon(TICKETS+"/api/hit",new Blob([JSON.stringify({p:location.pathname+location.hash.replace(/^#.*/,""),r:document.referrer})],{type:"text/plain"}))}catch(e){}
