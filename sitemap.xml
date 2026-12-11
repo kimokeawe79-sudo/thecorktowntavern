@@ -16,15 +16,41 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://thecorktowntavern.com/corktown-bar/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecorktowntavern.com/live-music-corktown-detroit/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecorktowntavern.com/book-a-show-detroit/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecorktowntavern.com/private-events-corktown/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://thecorktowntavern.com/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://thecorktowntavern.com/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/og.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/og.jpg</image:loc></image:image>
   </url>
 </urlset>

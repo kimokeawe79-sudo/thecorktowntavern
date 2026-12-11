@@ -22,6 +22,12 @@
 - [Upcoming shows and tickets](https://thecorktowntavern.com/shows/)
 - [Upcoming shows as JSON](https://corktown-tickets.kimokeawe79.workers.dev/api/events)
 
+## More pages
+- [Your Corktown bar on Michigan Ave](https://thecorktowntavern.com/corktown-bar/): Corktown Tavern is a neighborhood bar at 1716 Michigan Ave in Corktown, Detroit: craft cocktails, Michigan craft beer, bar bites and live bands & DJs on both floors.
+- [Live music in Corktown](https://thecorktowntavern.com/live-music-corktown-detroit/): Live bands and DJs on both floors at Corktown Tavern, 1716 Michigan Ave, Detroit. See who's playing this week, get QR tickets, or book your band.
+- [Book a show at Corktown Tavern](https://thecorktowntavern.com/book-a-show-detroit/): Bands, DJs and promoters: book a show on either floor of Corktown Tavern, 1716 Michigan Ave, Detroit. Ticketing with QR codes, door scanning and promotion included.
+- [Throw your party in Corktown](https://thecorktowntavern.com/private-events-corktown/): Birthdays, release shows, work parties and record swaps at Corktown Tavern, 1716 Michigan Ave, Detroit. Book a floor, upstairs or downstairs.
+
 ## Upcoming shows
 - Fri Dec 11, 8 PM: [Hopeful Utopian, Bird on Ice, Palmer and DAMD](https://thecorktowntavern.com/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/)
 - Sat Dec 12, 8 PM: [Love Circle, Lyloc, Plum Wild, Violet Daybed](https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/)
