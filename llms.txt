@@ -19,5 +19,9 @@
 
 ## Links
 - [Home, hours, shows, menu, FAQ](https://thecorktowntavern.com/)
-- [Upcoming shows and tickets](https://corktown-tickets.kimokeawe79.workers.dev/)
+- [Upcoming shows and tickets](https://thecorktowntavern.com/shows/)
 - [Upcoming shows as JSON](https://corktown-tickets.kimokeawe79.workers.dev/api/events)
+
+## Upcoming shows
+- Fri Dec 11, 8 PM: [Hopeful Utopian, Bird on Ice, Palmer and DAMD](https://thecorktowntavern.com/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/)
+- Sat Dec 12, 8 PM: [Love Circle, Lyloc, Plum Wild, Violet Daybed](https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/)

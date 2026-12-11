@@ -2,11 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://thecorktowntavern.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://thecorktowntavern.com/img/bar-crowd-bw.jpg</image:loc></image:image>
     <image:image><image:loc>https://thecorktowntavern.com/img/crowd.jpg</image:loc></image:image>
     <image:image><image:loc>https://thecorktowntavern.com/img/bottles.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecorktowntavern.com/shows/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thecorktowntavern.com/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

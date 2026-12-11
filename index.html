@@ -11,7 +11,7 @@
 <meta name="geo.placename" content="Detroit">
 <meta name="geo.position" content="42.33146;-83.06980">
 <meta name="ICBM" content="42.33146, -83.06980">
-<link rel="preload" as="image" href="img/bar-crowd-bw.jpg" imagesrcset="img/bar-crowd-bw-1000.jpg 1000w, img/bar-crowd-bw.jpg 1800w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/bar-crowd-bw-750.webp 750w, img/bar-crowd-bw-1200.webp 1200w, img/bar-crowd-bw-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -25,14 +25,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BarOrPub", "@id": "https://thecorktowntavern.com/#bar", "name": "Corktown Tavern", "url": "https://thecorktowntavern.com/", "telephone": "+1-313-775-4896", "email": "peter@thecorktowntavern.com", "image": ["https://thecorktowntavern.com/img/bar-crowd-bw.jpg", "https://thecorktowntavern.com/img/crowd.jpg"], "logo": "https://thecorktowntavern.com/img/logo.png", "priceRange": "$", "address": {"@type": "PostalAddress", "streetAddress": "1716 Michigan Ave", "addressLocality": "Detroit", "addressRegion": "MI", "postalCode": "48216", "addressCountry": "US"}, "description": "Neighborhood bar in Detroit's Corktown with craft cocktails and live bands and DJs on both floors.", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday"], "opens": "18:00", "closes": "00:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "18:00", "closes": "02:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "02:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "02:00"}], "sameAs": ["https://www.facebook.com/corktowntavern/", "https://www.instagram.com/corktowntavernofficial/"], "geo": {"@type": "GeoCoordinates", "latitude": 42.33146, "longitude": -83.0698}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Corktown+Tavern+1716+Michigan+Ave+Detroit", "areaServed": {"@type": "Place", "name": "Corktown, Detroit, Michigan"}, "currenciesAccepted": "USD", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Wheelchair accessible entrance", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Live music", "value": true}], "keywords": "Corktown bar, Detroit dive bar, live music Detroit, craft cocktails Corktown, Michigan Ave bar, DJ nights Detroit, book a band Detroit", "potentialAction": {"@type": "ReserveAction", "name": "Book a band, DJ or private event", "target": "mailto:peter@thecorktowntavern.com"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Yellowtail&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Yellowtail&display=swap"></noscript>
 <style>
 :root{--black:#15120F;--smoke:#24201B;--smoke2:#2E2922;--cream:#F1E7D3;--green:#1E4A37;--green2:#163829;--brass:#E0A93B;--neon:#E5432D;--lime:#9E978A;--line:#3A342C;
 --disp:"Anton",Impact,"Arial Narrow",sans-serif;--body:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--black);color:var(--cream);font:16.5px/1.6 var(--body);overflow-x:clip}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;background-image:url(img/grain.png)}
 a{color:inherit}
 h1,h2,h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0;text-wrap:balance}
 h2{font-size:clamp(44px,7vw,92px)}
@@ -106,6 +107,19 @@ header nav a:hover{color:var(--brass)}
 .empty{border:1px dashed var(--line);padding:34px;text-align:center;color:var(--lime)}
 .note{font:400 13px var(--mono);color:var(--lime);margin-top:16px}
 
+.cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.linkbtn{background:none;border:0;padding:0;font:600 13.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--brass);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.list h3 a{text-decoration:none}.list h3 a:hover{color:var(--brass)}
+.join{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 40px;align-items:center;background:var(--smoke);border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
+.join h3{font-size:clamp(30px,3.4vw,44px)}
+.join p{margin:8px 0 0;color:#CFC4AE}
+.join form{display:flex;flex-wrap:wrap;gap:10px}
+.join input[type=email]{flex:1 1 220px;min-height:48px;padding:0 14px;font:16px var(--body);background:var(--black);color:var(--cream);border:2px solid var(--line);border-radius:2px}
+.join input[type=email]:focus{border-color:var(--brass);outline:none}
+.join .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.join .msg{flex-basis:100%;margin:2px 0 0;font:400 14px var(--mono);color:var(--brass);min-height:1.2em}
+@media(max-width:820px){.join{grid-template-columns:minmax(0,1fr)}}
+
 /* hours */
 .hours{background:var(--smoke)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -128,7 +142,7 @@ header nav a:hover{color:var(--brass)}
 
 /* inside photos */
 .inside-head{display:flex;align-items:center;gap:24px;margin-bottom:30px}
-.inside-head img{width:clamp(80px,10vw,120px);height:auto;border-radius:50%;box-shadow:0 0 40px #7CFF9A33}
+.inside-head picture{flex:none}.inside-head img{display:block;width:clamp(80px,10vw,120px);height:auto;border-radius:50%;box-shadow:0 0 40px #7CFF9A33}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .shots figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--smoke)}
 .shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(1.05) contrast(1.05);transition:transform .4s}
@@ -184,17 +198,18 @@ footer a{color:var(--cream)}
 @media(max-width:820px){.mbar{display:grid}footer{padding-bottom:110px}}
 @media(min-width:821px){footer{padding-bottom:44px}}
 </style>
+<!--EVENTLD--><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "MusicEvent", "name": "Hopeful Utopian, Bird on Ice, Palmer and DAMD", "startDate": "2026-12-11T20:00:00-05:00", "endDate": "2026-12-11T23:00:00-05:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Corktown Tavern", "address": {"@type": "PostalAddress", "streetAddress": "1716 Michigan Ave", "addressLocality": "Detroit", "addressRegion": "MI", "postalCode": "48216", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 42.33146, "longitude": -83.0698}, "url": "https://thecorktowntavern.com/"}, "image": ["https://thecorktowntavern.com/img/og.jpg", "https://thecorktowntavern.com/img/bar-crowd-bw.jpg"], "description": "Finally, a chance for Don't Ask Me to Dance to play a show. We'll be playing with Hopeful Utopian, Bird on Ice and Palmer. Doors around 7 PM; music around 8 PM.", "organizer": {"@type": "Organization", "name": "Corktown Tavern", "url": "https://thecorktowntavern.com/"}, "performer": [{"@type": "MusicGroup", "name": "Hopeful Utopian"}, {"@type": "MusicGroup", "name": "Bird on Ice"}, {"@type": "MusicGroup", "name": "Palmer"}, {"@type": "MusicGroup", "name": "DAMD"}], "url": "https://thecorktowntavern.com/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/", "doorTime": "2026-12-11T19:00:00-05:00"}, {"@context": "https://schema.org", "@type": "MusicEvent", "name": "Love Circle, Lyloc, Plum Wild, Violet Daybed", "startDate": "2026-12-12T20:00:00-05:00", "endDate": "2026-12-12T23:00:00-05:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Corktown Tavern", "address": {"@type": "PostalAddress", "streetAddress": "1716 Michigan Ave", "addressLocality": "Detroit", "addressRegion": "MI", "postalCode": "48216", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 42.33146, "longitude": -83.0698}, "url": "https://thecorktowntavern.com/"}, "image": ["https://thecorktowntavern.com/img/og.jpg", "https://thecorktowntavern.com/img/bar-crowd-bw.jpg"], "description": "live music show", "organizer": {"@type": "Organization", "name": "Corktown Tavern", "url": "https://thecorktowntavern.com/"}, "performer": [{"@type": "MusicGroup", "name": "Love Circle"}, {"@type": "MusicGroup", "name": "Lyloc"}, {"@type": "MusicGroup", "name": "Plum Wild"}, {"@type": "MusicGroup", "name": "Violet Daybed"}], "url": "https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/"}]</script><!--/EVENTLD-->
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-<a class="wm" href="#top" aria-label="Corktown Tavern home"><img src="img/logo.png" alt="" width="36" height="36" style="border-radius:50%;display:block">Corktown Tavern</a>
+<a class="wm" href="#top" aria-label="Corktown Tavern home"><picture><source type="image/webp" srcset="img/logo-72.webp"><img src="img/logo.png" alt="" width="36" height="36" style="border-radius:50%;display:block;flex:none;width:36px;height:36px"></picture>Corktown Tavern</a>
 <nav aria-label="Main"><a href="#shows">Shows</a><a href="#hours">Hours</a><a href="#menu">Menu</a><a href="#faq">FAQ</a><a href="#visit">Visit</a></nav>
 <span class="pill" id="openpill"><i></i><span>Hours</span></span>
 </div></header>
 
 <section class="hero" id="top">
-<img class="scene" src="img/bar-crowd-bw.jpg" srcset="img/bar-crowd-bw-1000.jpg 1000w, img/bar-crowd-bw.jpg 1800w" sizes="100vw" alt="A packed Friday at the Corktown Tavern bar" fetchpriority="high">
+<picture><source type="image/webp" srcset="img/bar-crowd-bw-750.webp 750w, img/bar-crowd-bw-1200.webp 1200w, img/bar-crowd-bw-1800.webp 1800w" sizes="100vw"><img class="scene" src="img/bar-crowd-bw.jpg" srcset="img/bar-crowd-bw-1000.jpg 1000w, img/bar-crowd-bw.jpg 1800w" sizes="100vw" alt="A packed Friday at the Corktown Tavern bar" fetchpriority="high" width="1800" height="1200"></picture>
 <p class="credit">Photo © photo punk 2016</p>
 <div class="wrap copy">
 <p class="kicker">1716 Michigan Ave · Corktown · Detroit</p>
@@ -213,8 +228,10 @@ footer a{color:var(--cream)}
 <button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="weekend">This weekend</button><button class="chip" aria-pressed="false" data-f="free">Free</button>
 </div></div>
 <div id="tonight"></div>
-<ul class="list" id="showlist"></ul>
-<p class="note">Online tickets, when a show has them, are sold only on this site as QR codes. Other shows: just come by.</p>
+<ul class="list" id="showlist"><!--SHOWS--><li><div class="d">Fri<b>Dec 11</b></div><div><h3><a href="/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/">Hopeful Utopian, Bird on Ice, Palmer and DAMD</a></h3><div class="sub">Live music upstairs</div><div class="meta">8pm</div></div><div class="act"><a class="btn sm" href="/shows/hopeful-utopian-bird-on-ice-palmer-damd-2026-12-11/">Details</a></div></li><li><div class="d">Sat<b>Dec 12</b></div><div><h3><a href="/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/">Love Circle, Lyloc, Plum Wild, Violet Daybed</a></h3><div class="sub">Live music upstairs</div><div class="meta">8pm</div></div><div class="act"><a class="btn sm" href="/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/">Details</a></div></li><!--/SHOWS--></ul>
+<p class="note">Online tickets, when a show has them, are sold only on this site as QR codes. Other shows: just come by. <a href="/shows/">All upcoming shows →</a></p>
+<div class="join" id="join"><div><h3>Get the weekly lineup</h3><p>One short email a week with who's playing. No spam, unsubscribe anytime.</p></div>
+<form data-src="home" novalidate><label class="hp">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" required placeholder="you@email.com" aria-label="Email address" autocomplete="email"><button class="btn">Sign me up</button><p class="msg" role="status"></p></form></div>
 </div></section>
 
 <section class="band hours" id="hours"><div class="wrap hgrid">
@@ -236,10 +253,10 @@ footer a{color:var(--cream)}
 </div></div></section>
 
 <section class="band inside" style="padding-top:0"><div class="wrap">
-<div class="inside-head"><img src="img/logo.png" alt="Detroit's Corktown Tavern, 1716 Michigan Ave. logo" width="120" height="120"><div><p class="kicker">Inside</p><h2 style="font-size:clamp(40px,5.2vw,68px)">Green lights &amp; good company</h2></div></div>
+<div class="inside-head"><picture><source type="image/webp" srcset="img/logo-186.webp"><img src="img/logo.png" alt="Detroit's Corktown Tavern, 1716 Michigan Ave. logo" width="120" height="120"></picture><div><p class="kicker">Inside</p><h2 style="font-size:clamp(40px,5.2vw,68px)">Green lights &amp; good company</h2></div></div>
 <div class="shots">
-<figure><img src="img/crowd.jpg" alt="Crowd along the bar under green bottle lights" loading="lazy" width="600" height="450"><figcaption>The bar</figcaption></figure>
-<figure><img src="img/bottles.jpg" alt="Back bar of bottles lit green" loading="lazy" width="600" height="450"><figcaption>The back bar</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="img/crowd.webp"><img src="img/crowd.jpg" alt="Crowd along the bar under green bottle lights" loading="lazy" width="600" height="450"></picture><figcaption>The bar</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="img/bottles.webp"><img src="img/bottles.jpg" alt="Back bar of bottles lit green" loading="lazy" width="600" height="450"></picture><figcaption>The back bar</figcaption></figure>
 </div></div></section>
 
 <section class="band" id="menu" style="padding-top:0"><div class="wrap">
@@ -295,7 +312,7 @@ footer a{color:var(--cream)}
 </div></section>
 
 <footer><div class="wrap">
-<div><div class="big">Corktown<br><span class="script" style="font-size:.8em">Tavern</span></div></div>
+<div><div class="big">Corktown<br><span class="script" style="font-size:.8em;color:#FF7A66">Tavern</span></div></div>
 <div class="small">1716 Michigan Ave · Detroit, MI 48216 · <a href="tel:+13137754896">(313) 775-4896</a><br><a href="https://www.instagram.com/corktowntavernofficial/">Instagram</a> · <a href="https://www.facebook.com/corktowntavern/">Facebook</a> · Tickets sold only at thecorktowntavern.com · <a href="https://corktown-tickets.kimokeawe79.workers.dev/admin">Staff</a></div>
 </div></footer>
 
@@ -335,7 +352,8 @@ let EVENTS = [], filter = "all";
 const dparts = iso => Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Detroit",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).formatToParts(new Date(iso)).map(x=>[x.type,x.value]));
 const price = e => !e.sales ? (e.price_note||"") : e.from_cents===0 ? "Free" : e.from_cents!=null ? "From "+money(e.from_cents) : "";
 const isFree = e => e.sales ? e.from_cents===0 : /free/i.test(e.price_note||"");
-const link = e => !e.sales && e.info_url ? e.info_url : e.url;
+const page = e => e.page || e.url;
+const link = e => e.sales ? e.url : page(e);
 const cta = (e, big) => !e.sales ? (big?"Details →":"Details") : e.from_cents===0 ? (big?"RSVP free →":"RSVP") : (big?"Get tickets →":"Tickets");
 function isWeekend(iso){ const t=new Date(iso), n=new Date(); const days=(t-n)/864e5; const wd=dparts(iso).weekday; return days<7 && ["Fri","Sat","Sun"].includes(wd); }
 function poster(e){
@@ -358,23 +376,23 @@ function render(){
     <div>${isToday?'<span class="tag hot">Tonight</span>':'<span class="tag ok">Next up</span>'}${first.sold_out?'<span class="tag hot">Sold out</span>':""}${isFree(first)?'<span class="tag ok">Free</span>':""}</div>
     <h3>${esc(first.title)}</h3>${first.subtitle?`<div style="color:#CFC4AE;font-size:18px">${esc(first.subtitle)}</div>`:""}
     <div class="mono" style="color:var(--lime);text-transform:uppercase;letter-spacing:.05em">${[p.weekday+" "+p.month+" "+p.day, first.doors_at?"Doors "+dparts(first.doors_at).hour+":"+dparts(first.doors_at).minute+" "+dparts(first.doors_at).dayPeriod:"", "Show "+p.hour+":"+p.minute+" "+p.dayPeriod, price(first)].filter(Boolean).join(" · ")}</div>
-    <div class="btns">${first.sold_out?'<span class="btn ghost" aria-disabled="true">Sold out</span>':`<a class="btn" href="${esc(link(first))}" ${first.sales?"":'rel="noopener"'}>${cta(first,true)}</a>`}</div></div></article>`;
+    <div class="btns">${first.sold_out?'<span class="btn ghost" aria-disabled="true">Sold out</span>':`<a class="btn" href="${esc(link(first))}">${cta(first,true)}</a>`}${first.sales?`<a class="btn ghost" href="${esc(page(first))}">Details</a>`:""}</div>
+    <div class="cal">${first.slug?`<a class="linkbtn" href="/shows/${esc(first.slug)}/event.ics">+ Add to calendar</a>`:""}<button class="linkbtn" type="button" data-share="${esc(page(first))}" data-title="${esc(first.title)}">Share</button></div></div></article>`;
   ul.innerHTML = rest.map(e=>{ const q=dparts(e.starts_at); return `<li><div class="d">${q.weekday}<b>${q.month} ${q.day}</b></div>
-    <div><h3>${esc(e.title)}</h3>${e.subtitle?`<div class="sub">${esc(e.subtitle)}</div>`:""}<div class="meta">${[e.doors_at?"Doors "+dparts(e.doors_at).hour+":"+dparts(e.doors_at).minute+dparts(e.doors_at).dayPeriod.toLowerCase():"", q.hour+":"+q.minute+q.dayPeriod.toLowerCase(), price(e)].filter(Boolean).join(" · ")}</div></div>
+    <div><h3><a href="${esc(page(e))}">${esc(e.title)}</a></h3>${e.subtitle?`<div class="sub">${esc(e.subtitle)}</div>`:""}<div class="meta">${[e.doors_at?"Doors "+dparts(e.doors_at).hour+":"+dparts(e.doors_at).minute+dparts(e.doors_at).dayPeriod.toLowerCase():"", q.hour+":"+q.minute+q.dayPeriod.toLowerCase(), price(e)].filter(Boolean).join(" · ")}</div></div>
     <div class="act">${e.sold_out?'<span class="tag hot">Sold out</span>':`<a class="btn sm" href="${esc(link(e))}">${cta(e,false)}</a>`}</div></li>`; }).join("");
 }
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ filter=b.dataset.f; document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b)); render(); }));
 try{navigator.sendBeacon(TICKETS+"/api/hit",new Blob([JSON.stringify({p:location.pathname+location.hash.replace(/^#.*/,""),r:document.referrer})],{type:"text/plain"}))}catch(e){}
-function eventLd(list){
-  const place={"@type":"Place",name:"Corktown Tavern",address:{"@type":"PostalAddress",streetAddress:"1716 Michigan Ave",addressLocality:"Detroit",addressRegion:"MI",postalCode:"48216",addressCountry:"US"}};
-  const data=list.map(e=>{ const o={"@context":"https://schema.org","@type":"MusicEvent",name:e.title,startDate:e.starts_at,eventStatus:"https://schema.org/EventScheduled",eventAttendanceMode:"https://schema.org/OfflineEventAttendanceMode",location:place,image:["https://thecorktowntavern.com/img/bar-crowd-bw.jpg"],description:[e.subtitle,e.price_note].filter(Boolean).join(" · ")||"Live music at Corktown Tavern",organizer:{"@type":"Organization",name:"Corktown Tavern",url:"https://thecorktowntavern.com/"},url:link(e)};
-    if(e.doors_at) o.doorTime=e.doors_at;
-    if(e.sales && e.from_cents!=null) o.offers={"@type":"Offer",url:e.url,price:(e.from_cents/100).toFixed(2),priceCurrency:"USD",availability:e.sold_out?"https://schema.org/SoldOut":"https://schema.org/InStock"};
-    else if(isFree(e)) { o.isAccessibleForFree=true; o.offers={"@type":"Offer",price:"0",priceCurrency:"USD",availability:"https://schema.org/InStock",url:link(e)}; }
-    return o; });
-  const sc=document.createElement("script"); sc.type="application/ld+json"; sc.textContent=JSON.stringify(data); document.head.appendChild(sc);
-}
-fetch(TICKETS+"/api/events").then(r=>r.json()).then(d=>{ EVENTS=d.events||[]; render(); try{eventLd(EVENTS)}catch(e){} }).catch(()=>render());
+fetch(TICKETS+"/api/events").then(r=>r.json()).then(d=>{ EVENTS=d.events||[]; render(); }).catch(()=>{ if(!document.querySelector("#showlist li")) render(); });
+document.addEventListener("click",async ev=>{ const b=ev.target.closest("[data-share]"); if(!b) return; const url=b.dataset.share, title=b.dataset.title+" at Corktown Tavern";
+  try{ if(navigator.share){ await navigator.share({title,url}); return; } await navigator.clipboard.writeText(url); b.textContent="Link copied"; setTimeout(()=>b.textContent="Share",2000);}catch(e){} });
+document.querySelectorAll(".join form").forEach(f=>f.addEventListener("submit",async ev=>{ ev.preventDefault(); const msg=f.querySelector(".msg"), btn=f.querySelector("button"), em=f.email.value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){ msg.textContent="Please enter a valid email address."; f.email.focus(); return; }
+  btn.disabled=true; msg.textContent="Sending…";
+  try{ const r=await fetch(TICKETS+"/api/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,website:f.website.value,src:f.dataset.src})}); const d=await r.json(); msg.textContent=d.message||d.error||"Thanks!"; if(d.ok) f.email.value=""; }
+  catch(e){ msg.textContent="Couldn't reach the server. Please try again."; }
+  btn.disabled=false; }));
 })();
 </script>
 </body>

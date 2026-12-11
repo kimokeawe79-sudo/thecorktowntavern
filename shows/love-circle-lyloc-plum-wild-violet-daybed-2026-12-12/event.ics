@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Corktown Tavern//Shows//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:love-circle-lyloc-plum-wild-violet-daybed-2026-12-12@thecorktowntavern.com
+DTSTAMP:20261211T130429Z
+DTSTART:20261213T010000Z
+DTEND:20261213T040000Z
+SUMMARY:Love Circle\, Lyloc\, Plum Wild\, Violet Daybed at Corktown Tavern
+LOCATION:Corktown Tavern\, 1716 Michigan Ave\, Detroit\, MI 48216
+DESCRIPTION:Live music upstairs · https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/
+URL:https://thecorktowntavern.com/shows/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12/
+END:VEVENT
+END:VCALENDAR
