@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Corktown Tavern//Shows//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:shadow-the-talisman-repose-autumn-affect-2027-01-09@thecorktowntavern.com
+DTSTAMP:20261214T194236Z
+DTSTART:20270110T010000Z
+DTEND:20270110T040000Z
+SUMMARY:Shadow the talisman\, Repose\, Autumn Affect at Corktown Tavern
+LOCATION:Corktown Tavern\, 1716 Michigan Ave\, Detroit\, MI 48216
+DESCRIPTION:Live music · Free with RSVP · https://thecorktowntavern.com/shows/shadow-the-talisman-repose-autumn-affect-2027-01-09/
+URL:https://thecorktowntavern.com/shows/shadow-the-talisman-repose-autumn-affect-2027-01-09/
+END:VEVENT
+END:VCALENDAR

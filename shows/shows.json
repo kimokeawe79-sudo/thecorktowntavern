@@ -34,5 +34,23 @@
   "time": "8:00 PM",
   "title": "Love Circle, Lyloc, Plum Wild, Violet Daybed",
   "url": "https://corktown-tickets.kimokeawe79.workers.dev/e/love-circle-lyloc-plum-wild-violet-daybed-2026-12-12"
+ },
+ "shadow-the-talisman-repose-autumn-affect-2027-01-09": {
+  "date": "Saturday, January 9, 2027",
+  "description": "live music show",
+  "doors_at": null,
+  "from_cents": 0,
+  "info_url": "https://www.facebook.com/events/2118239825563515/",
+  "page": "https://thecorktowntavern.com/shows/shadow-the-talisman-repose-autumn-affect-2027-01-09/",
+  "past": false,
+  "price_note": "Free RSVP",
+  "sales": true,
+  "slug": "shadow-the-talisman-repose-autumn-affect-2027-01-09",
+  "sold_out": false,
+  "starts_at": "2027-01-10T01:00:00.000Z",
+  "subtitle": "Live music",
+  "time": "8:00 PM",
+  "title": "Shadow the talisman, Repose, Autumn Affect",
+  "url": "https://corktown-tickets.kimokeawe79.workers.dev/e/shadow-the-talisman-repose-autumn-affect-2027-01-09"
  }
 }
